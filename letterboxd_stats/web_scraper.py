@@ -3,6 +3,7 @@ from zipfile import ZipFile
 from letterboxd_stats import config
 from letterboxd_stats import cli
 import requests
+import cloudscraper
 from lxml import html
 import shelve
 
@@ -28,7 +29,7 @@ cache_path = os.path.expanduser(os.path.join(config["root_folder"], "static", "c
 
 class Connector:
     def __init__(self):
-        self.session = requests.Session()
+        self.session = cloudscraper.create_scraper()
         # get home page to set cookies in the session.
         self.session.get(URL)
 
@@ -120,9 +121,9 @@ def _get_tmdb_id_from_web(link: str, is_diary: bool) -> int:
     tmdb_link = movie_page.xpath("//a[@data-track-action='TMDB']")
     if len(tmdb_link) == 0:
         raise ValueError("No link found for film")
-    
+
     tmdb_category = tmdb_link[0].get("href").split("/")[-3]
-    
+
     if tmdb_category != "movie":
         full_link = tmdb_link[0].get("href")
         raise ValueError(f"Tool does not currently support TMDB category \"{tmdb_category}\": {full_link}")
