@@ -17,8 +17,10 @@ classifiers = [
 ]
 dependencies = [
     "ascii_magic~=2.3.0",
+    "cloudscraper~=1.2.71",
     "inquirerpy~=0.3.4",
     "lxml~=4.9.0",
+    "numpy~=2.1.0",
     "pandas~=2.2.1",
     "pandarallel~=1.6.5",
     "platformdirs~=3.0.0",
